@@ -4,7 +4,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 import xml.etree.ElementTree as ET
 
 OSM = "https://www.openstreetmap.org"
@@ -34,7 +34,7 @@ def map_link(region, **filters):
     return f'../../?{escape(params, quote=True)}#explore'
 
 
-def area_page(region, records, capture, edition, url):
+def area_page(region, records, capture, edition, url, visitor_guide=None):
     region_id = region["id"]
     title = f'Mapped washrooms in {region["name"]}'
     description = f'{len(records):,} mapped washroom records inside this area. Choose a filter to open the matching places on the map.'
@@ -65,6 +65,13 @@ def area_page(region, records, capture, edition, url):
     named = ''
     if entries:
         named = '<h2>Find a named or street-labelled place</h2><ul>' + ''.join(item[2] for item in sorted(entries)[:8]) + '</ul>'
+    local_link = ''
+    if visitor_guide:
+        guide_url = visitor_guide["url"]
+        parsed = urlsplit(guide_url)
+        if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None:
+            raise ValueError('Expected an HTTPS municipal visitor guide')
+        local_link = f'<p><a href="{escape(guide_url, quote=True)}">{escape(visitor_guide["label"])}</a></p>'
     south, west, north, east = region['bbox']
     bounds = urlencode({'minlon': west, 'minlat': south, 'maxlon': east, 'maxlat': north})
     content = f'''<p><a class="hero-link" href="{map_link(region_id)}">Open all {len(records):,} places on the map</a></p>
@@ -72,7 +79,7 @@ def area_page(region, records, capture, edition, url):
 <table><thead><tr><th>Detail</th><th>Matching places</th><th>Missing detail</th></tr></thead>
 <tbody>{"".join(lines)}</tbody></table>
 <p>A missing tag leaves the answer unknown. Check each place’s access restrictions and opening-hours notes before visiting.</p>
-{named}<h2>Area and source dates</h2>
+{local_link}{named}<h2>Area and source dates</h2>
 <p>This extract covers the rectangle from {south}° to {north}° latitude and {west}° to {east}° longitude.
 <a href="{OSM}/?{escape(bounds, quote=True)}">See its bounds on OpenStreetMap</a>.</p>
 <p>Downloaded {escape(capture)} UTC. The oldest OpenStreetMap database edition in this capture is {escape(edition)} UTC.
@@ -94,6 +101,7 @@ def build_areas(stage, tool):
         raise ValueError('Unexpected capture filename')
     data = json.loads((stage / 'data' / file).read_text())
     regions = data['regions']
+    area_guides = json.loads((stage / 'config.json').read_text()).get('areaGuides', {})
     if not regions or any(not SLUG.fullmatch(r['id']) for r in regions):
         raise ValueError('Invalid region identifier')
     urls = [base + directory]
@@ -106,7 +114,7 @@ def build_areas(stage, tool):
         folder.mkdir()
         urls.append(base + directory + region['id'] + '/')
         date = data['capturedAt'][:10]
-        (folder / 'index.html').write_text(area_page(region, records, date, data['sourceUpdatedAt'][:10], urls[-1]))
+        (folder / 'index.html').write_text(area_page(region, records, date, data['sourceUpdatedAt'][:10], urls[-1], area_guides.get(region['id'])))
         listings.append(f'<li><a href="{region["id"]}/">{escape(region["name"])}</a> · {len(records):,} mapped records</li>')
     content = '<ul class="area-list">'+''.join(listings)+'</ul><p>Each guide includes its map boundary, source date and links to individual records.</p>'
     (path / 'index.html').write_text(layout('Washroom guides by area',

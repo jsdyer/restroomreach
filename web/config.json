@@ -55,6 +55,90 @@
         49.889,
         -97.136
       ]
+    },
+    {
+      "id": "edmonton",
+      "name": "Central Edmonton, Alberta",
+      "bbox": [
+        53.475,
+        -113.57,
+        53.586,
+        -113.419
+      ],
+      "center": [
+        53.5413,
+        -113.4908
+      ]
+    },
+    {
+      "id": "regina",
+      "name": "Central Regina, Saskatchewan",
+      "bbox": [
+        50.395,
+        -104.663,
+        50.475,
+        -104.55
+      ],
+      "center": [
+        50.4375,
+        -104.609
+      ]
+    },
+    {
+      "id": "montreal",
+      "name": "Central Montréal, Québec",
+      "bbox": [
+        45.485,
+        -73.614,
+        45.535,
+        -73.546
+      ],
+      "center": [
+        45.509,
+        -73.572
+      ]
+    },
+    {
+      "id": "fredericton",
+      "name": "Fredericton, New Brunswick",
+      "bbox": [
+        45.915,
+        -66.725,
+        46.005,
+        -66.574
+      ],
+      "center": [
+        45.9632,
+        -66.6469
+      ]
+    },
+    {
+      "id": "charlottetown",
+      "name": "Charlottetown, Prince Edward Island",
+      "bbox": [
+        46.215,
+        -63.181,
+        46.281,
+        -63.103
+      ],
+      "center": [
+        46.238,
+        -63.134
+      ]
+    },
+    {
+      "id": "st-johns",
+      "name": "Central St. John’s, Newfoundland and Labrador",
+      "bbox": [
+        47.54,
+        -52.74,
+        47.597,
+        -52.665
+      ],
+      "center": [
+        47.5664,
+        -52.7063
+      ]
     }
   ],
   "defaultRegion": "metro-vancouver",
@@ -88,14 +172,64 @@
       "region": "winnipeg",
       "lat": 49.8883,
       "lon": -97.1316
+    },
+    {
+      "name": "Edmonton City Hall",
+      "region": "edmonton",
+      "lat": 53.5469,
+      "lon": -113.489
+    },
+    {
+      "name": "Victoria Park, Regina",
+      "region": "regina",
+      "lat": 50.448,
+      "lon": -104.612
+    },
+    {
+      "name": "Place des Arts, Montréal",
+      "region": "montreal",
+      "lat": 45.5082,
+      "lon": -73.5667
+    },
+    {
+      "name": "Fredericton City Hall",
+      "region": "fredericton",
+      "lat": 45.9635,
+      "lon": -66.6446
+    },
+    {
+      "name": "Charlottetown City Hall",
+      "region": "charlottetown",
+      "lat": 46.2352,
+      "lon": -63.1302
+    },
+    {
+      "name": "St. John’s City Hall",
+      "region": "st-johns",
+      "lat": 47.563,
+      "lon": -52.7125
     }
   ],
   "sourceUrl": "https://overpass.openstreetmap.fr/api/interpreter",
   "tileUrl": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-  "tileAttribution": "\u00a9 OpenStreetMap contributors",
+  "tileAttribution": "© OpenStreetMap contributors",
   "minimumRecordsPerRegion": 1,
   "maximumRecords": 12000,
   "maximumDropFraction": 0.5,
   "retainedCaptures": 8,
-  "pageSize": 30
+  "pageSize": 30,
+  "areaGuides": {
+    "edmonton": {
+      "label": "City of Edmonton public washroom map and hours",
+      "url": "https://www.edmonton.ca/programs_services/public-washrooms"
+    },
+    "regina": {
+      "label": "City of Regina’s city-centre public washroom list",
+      "url": "https://www.regina.ca/about-regina/community-safety-well-being/social-programs/"
+    },
+    "st-johns": {
+      "label": "City of St. John’s accessibility information for Bannerman Park",
+      "url": "https://www.stjohns.ca/recreation-culture/facilities-parks-trails/parks-playgrounds/bannerman-park/"
+    }
+  }
 }

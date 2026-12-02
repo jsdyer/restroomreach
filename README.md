@@ -3,7 +3,7 @@
 A public browser map for finding OpenStreetMap toilet records, inspecting accessibility tags and keeping dated evidence. Published at **https://coolcode.ca/restroomreach/**.
 
 <!-- coolcode:guide -->
-Choose an area guide for Metro Vancouver and Langley, Halifax, central Ottawa or central Winnipeg. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. Distance sorting and the optional street map are available in the finder.
+Choose a mapped city area in any of the ten provinces, including Charlottetown, Fredericton, Regina and St. John’s. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. Distance sorting and the optional street map are available in the finder.
 A weekly refresh collects all configured regions before publishing. A failed or incomplete region keeps the last good capture available.
 <!-- /coolcode:guide -->
 
@@ -11,7 +11,7 @@ A weekly refresh collects all configured regions before publishing. A failed or 
 
 ## What works
 
-- Retained extracts for Metro Vancouver/Langley, the Halifax region, central Ottawa (Ontario) and central Winnipeg (Manitoba). The city pages show the exact rectangular coverage and change with each successful refresh. These are `amenity=toilets` nodes, ways and relations, not every venue that may have a restroom.
+- Retained extracts for Metro Vancouver/Langley, Halifax, Ottawa, Winnipeg, Edmonton, Regina, Montréal, Fredericton, Charlottetown and St. John’s. Each province has a selected city area. The city pages show the exact rectangular coverage and change with each successful refresh. These are `amenity=toilets` nodes, ways and relations, not every venue that may have a restroom.
 - A map and matching list with search, wheelchair/access/fee/changing-table filters, optional street tiles, source tags and original OSM links.
 - User-entered coordinates, voluntary browser geolocation, nearest-first sorting and a distance radius. Coordinates stay in the tab; no geocoding or routing server receives them.
 - Download the full capture JSON or the filtered CSV; import another valid Restroom Reach receipt locally. Eight source captures are retained by default, with changed tags/location and newly present/absent object counts when geographic coverage is comparable.
@@ -48,7 +48,7 @@ For example, append a new region and a reference point:
 }
 ```
 
-Place the `region` object inside the `regions` array and the `preset` object inside `presets`. Bounds use **south, west, north, east**. Keep 1–10 regions, each below four square degrees. These are source safeguards, not a hard-coded number of example cities. The selected capture supplies its own regions, so older captures still work after the current configuration expands.
+Place the `region` object inside the `regions` array and the `preset` object inside `presets`. Bounds use **south, west, north, east**. The collector accepts 1–10 regions, each below four square degrees. All ten slots are currently in use. To try another rectangle locally, replace a region and its preset, or review the collector budget before increasing the limit. These are source safeguards, not a hard-coded number of example cities. The selected capture supplies its own regions, so the map and reference-point buttons follow the area coverage of each historical edition. Optional links to municipal washroom information go in `areaGuides`, keyed by region ID, with an HTTPS `url` and a descriptive `label`. OSM supplies the mapped records.
 
 Then push the config and run **Actions → Restroom Reach · Capture, check and publish → Run workflow → Refresh the configured OpenStreetMap regional extracts**. The default manual `refresh` checkbox is enabled. A config push also triggers collection. A successful refresh collects, tests, commits the new capture and deploys it.
 

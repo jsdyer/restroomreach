@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import shutil
 import tempfile
 import threading
@@ -32,6 +33,13 @@ def main():
                 expect(page.locator("#coverage")).to_contain_text("mapped toilets")
                 expect(page.locator("#results button").first).to_be_visible()
                 assert page.locator("#map .leaflet-tile-pane img").count() == 0
+                page.get_by_role("link", name="Central Regina, Saskatchewan", exact=True).click()
+                expect(page.get_by_role("heading", level=1)).to_contain_text("Central Regina")
+                expect(page.get_by_role("link", name="City of Regina’s city-centre public washroom list")).to_be_visible()
+                page.get_by_role("link", name="Open all", exact=False).click()
+                expect(page.locator("#region")).to_have_value("regina")
+                expect(page.locator("#results button").first).to_be_visible()
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.get_by_role("link", name="Central Ottawa, Ontario", exact=True).click()
                 expect(page.get_by_role("heading", level=1)).to_contain_text("Central Ottawa")
                 page.get_by_role("link", name="Mapped accessible", exact=False).click()
@@ -66,6 +74,15 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                historical = json.loads(path.read_text())
+                historical["regions"] = [r for r in historical["regions"] if r["id"] == "halifax"]
+                historical["records"] = [r for r in historical["records"] if "halifax" in r["regions"]]
+                historical_path = Path(temporary) / "halifax-only.json"
+                historical_path.write_text(json.dumps(historical))
+                page.locator("#import").set_input_files(historical_path)
+                expect(page.locator("#region option")).to_have_count(1)
+                expect(page.get_by_role("button", name="Halifax", exact=True)).to_be_visible()
+                assert page.get_by_role("button", name="Victoria Park, Regina", exact=True).count() == 0
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: retained records, filters, local distance, import/export and mobile layout")

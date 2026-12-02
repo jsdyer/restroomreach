@@ -1,7 +1,7 @@
 {
   "id": "restroomreach",
   "title": "Restroom Reach",
-  "description": "Find mapped washrooms in Metro Vancouver, Halifax, central Ottawa and central Winnipeg. Explore wheelchair access, changing tables and fees.",
+  "description": "Find mapped washrooms in selected Canadian cities across all ten provinces. Check wheelchair access, changing tables, fees and the source of each listing.",
   "category": "places",
   "tags": [
     "washrooms",
@@ -12,7 +12,13 @@
     "Halifax",
     "public toilets",
     "Ottawa",
-    "Winnipeg"
+    "Winnipeg",
+    "Edmonton",
+    "Regina",
+    "Montréal",
+    "Fredericton",
+    "Charlottetown",
+    "St. John’s"
   ],
   "icon": "map",
   "url": "/restroomreach/",

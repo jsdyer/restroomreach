@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 import copy,io,json,sys,unittest
 from pathlib import Path
 from urllib.error import HTTPError
@@ -7,7 +8,7 @@ class Downloads(unittest.TestCase):
  def setUp(self):self.cfg=json.loads((ROOT/'web/config.json').read_text())
  def source(self,i):
   region=self.cfg['regions'][i];lat,lon=region['center']
-  return {'osm3s':{'timestamp_osm_base':f'2026-11-2{3+i}T00:00:00Z'},'elements':[{'type':'node','id':i+1,'lat':lat,'lon':lon,'tags':{'amenity':'toilets'}}]}
+  return {'osm3s':{'timestamp_osm_base':f'{date(2026, 11, 23) + timedelta(days=i)}T00:00:00Z'},'elements':[{'type':'node','id':i+1,'lat':lat,'lon':lon,'tags':{'amenity':'toilets'}}]}
  def test_regions_are_sequential_bounded_and_keep_oldest_edition(self):
   calls=[]
   def opener(req,timeout):
