@@ -7,11 +7,19 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Public Toilet and Accessibility Map · CoolCode</title>
 <link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoolCode">
+<meta property="og:title" content="Restroom Reach · Canadian washroom maps">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="https://coolcode.ca/{{TOOL_ID}}/">
+<meta property="og:image" content="https://coolcode.ca/{{TOOL_ID}}/regional-example.jpg">
+<meta property="og:image:alt" content="Example of Metro Vancouver washroom points over a local OpenFreeMap background. Colours show reported wheelchair access.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=local1">
 <script defer src="vendor/leaflet/leaflet.js">
 </script>
-<script type="module" src="app.mjs">
+<script type="module" src="app.mjs?v=local1">
 </script>{{VISIT_COUNTER}}<meta name="application-name" content="{{TITLE}}">
 </head>
 <body>
@@ -160,11 +168,17 @@
 <div class="map-panel">
 <div class="map-toolbar">
 <p id="result-count">No data loaded</p>
+<button type="button" class="quiet" id="fit-area">Fit area</button>
+</div>
+<div class="map-options">
 <label class="tile-toggle" for="tiles">
-<input id="tiles" type="checkbox">Show street map</label>
+<input id="tiles" type="checkbox" autocomplete="off" aria-describedby="street-privacy">Add detailed streets</label>
+<span id="street-privacy">Optional. OpenStreetMap receives your IP address and the area in view.</span>
 </div>
 <div id="map" role="region" aria-label="Map of matching toilet records">
 </div>
+<p class="map-note" id="background-status" role="status">Loading the local map…</p>
+<button type="button" class="quiet" id="retry-map" hidden>Retry detailed streets</button>
 <div class="legend">
 <span>
 <i class="yes">
@@ -176,7 +190,7 @@
 <i class="no"></i>Mapped no</span>
 <span><i class="other"></i>Other / not recorded</span>
 </div>
-<p class="map-note">Points use OSM nodes or a way/relation’s approximate centre. Street tiles are optional; the records and distance calculations work without them.</p>
+<p class="map-note">Points use OSM nodes or a way/relation’s approximate centre. Choose a point for its record or select a place in the list to zoom in.</p>
 <div class="list-heading">
 <h3>Mapped places</h3>
 <span id="page-label">
@@ -224,8 +238,10 @@
 <p>These are OpenStreetMap objects tagged <code>amenity=toilets</code> inside configured regional rectangles. Cafés and other venues with toilets may be absent. Duplicate objects and incomplete or outdated tags can occur. A blank field means not recorded, not “no”.</p>
 <h3>Dates mean different things</h3>
 <p>The capture date is when this copy was downloaded. The OSM database date describes the source edition; an object’s last edit can be unrelated to its toilet details. Survey dates are shown only when a contributor recorded one.</p>
+<h3>Map background</h3>
+<p>The local map shows simplified roads, water and green space from a separate, dated <a href="https://openfreemap.org/">OpenFreeMap</a> edition using <a href="https://openmaptiles.org/">© OpenMapTiles</a> and OpenStreetMap data. It covers the selected region and some surroundings. Small streets and names can be missing. The same background appears for all washroom captures. <a href="{{SOURCE_URL}}/tree/main/web/background">Download the regional layers</a>.</p>
 <h3>Your data</h3>
-<p>Search, filters, typed coordinates and imported receipts stay in this tab. Nothing is saved to browser storage. “Use my location” asks your browser for permission and uses the result locally. Turning on the street map contacts OpenStreetMap’s tile server, which sees your IP address and the viewed area. Source links open their named services. Save a receipt before closing to keep a copy.</p>
+<p>Search, filters, typed coordinates and imported receipts stay in this tab. Nothing is saved to browser storage. “Use my location” asks your browser for permission and uses the result locally. The regional background loads from CoolCode. Turning on detailed streets contacts OpenStreetMap’s tile server, which sees your IP address and the viewed area. Source links open their named services. Save a receipt before closing to keep a copy.</p>
 <p>Regional records refresh weekly, with eight captures retained by default. GitHub schedules can be delayed or missed. Add regions and tune limits in <a href="https://github.com/jsdyer/restroomreach/blob/main/web/config.json">web/config.json</a>.</p>
 <p class="source-links">
 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">Database: ODbL 1.0</a> · <a href="https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dtoilets">Toilet tag documentation</a> · <a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a> · <a href="https://operations.osmfoundation.org/policies/tiles/">Tile policy</a>

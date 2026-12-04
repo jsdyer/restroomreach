@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -31,7 +32,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('&lt;img', page)
         self.assertNotIn('<img', page)
         self.assertNotIn('{{', page)
-        self.assertIn('href="./style.css"', page)
+        self.assertIn('href="./style.css?', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
@@ -62,12 +63,29 @@ class BuildTests(unittest.TestCase):
             key = region["id"]
             expected.add(f"{base}{key}/")
             page = (output / "areas" / key / "index.html").read_text()
+            self.assertIn(f'<meta property="og:url" content="{base}{key}/">', page)
             records = [r for r in capture["records"] if key in r["regions"]]
             unknown = sum(not r["tags"].get("wheelchair") for r in records)
             self.assertIn(f"?region={key}&amp;wheelchair=unknown#explore", page)
             self.assertIn(f"Unrecorded ({unknown:,})", page)
             self.assertIn(f"Open all {len(records):,} places", page)
         self.assertEqual(actual, expected)
+
+    def test_local_maps_cover_all_configured_areas(self):
+        web = self.root / 'web'
+        config = json.loads((web/'config.json').read_text())
+        folder = web/'background'
+        index = json.loads((folder/'index.json').read_text())
+        self.assertRegex(index['edition'], r'^\d{8}_\d{6}_pt$')
+        self.assertEqual(index['regions'], {r['id']:r['bbox'] for r in config['regions']})
+        for key in index['regions']:
+            data = json.loads(gzip.decompress((folder/(key+'-roads.bin')).read_bytes()))
+            terrain = json.loads(gzip.decompress((folder/(key+'-terrain.bin')).read_bytes()))
+            data['layers'].update(terrain['layers'])
+            self.assertTrue(data['labels'])
+            self.assertTrue(data['layers']['road'])
+            for shapes in data['layers'].values():
+                self.assertTrue(all(len(path)%2==0 and len(path)>=4 for shape in shapes for path in shape))
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

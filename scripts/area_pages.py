@@ -21,6 +21,12 @@ def layout(title, description, url, back, content):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Restroom Reach</title><meta name="description" content="{escape(description, quote=True)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CoolCode">
+<meta property="og:title" content="{escape(title, quote=True)} · Restroom Reach">
+<meta property="og:description" content="{escape(description, quote=True)}">
+<meta property="og:url" content="{escape(url, quote=True)}">
+<meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="{escape(url, quote=True)}"><link rel="stylesheet" href="{back}style.css"></head>
 <body class="guide"><header><a class="brand" href="{back}">Restroom Reach</a><a href="https://coolcode.ca/">CoolCode</a></header>
 <main><h1>{escape(title)}</h1><p class="intro">{escape(description)}</p>{content}</main>

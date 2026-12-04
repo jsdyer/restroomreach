@@ -3,7 +3,7 @@
 A public browser map for finding OpenStreetMap toilet records, inspecting accessibility tags and keeping dated evidence. Published at **https://coolcode.ca/restroomreach/**.
 
 <!-- coolcode:guide -->
-Choose a mapped city area in any of the ten provinces, including Charlottetown, Fredericton, Regina and St. John’s. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. Distance sorting and the optional street map are available in the finder.
+Choose a mapped city area in any of the ten provinces, including Charlottetown, Fredericton, Regina and St. John’s. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. The map starts with local roads, water and place names. Select a washroom to zoom in, choose Add detailed streets for finer street detail, or use Fit area to return to the region.
 A weekly refresh collects all configured regions before publishing. A failed or incomplete region keeps the last good capture available.
 <!-- /coolcode:guide -->
 
@@ -71,11 +71,28 @@ python3 scripts/build.py
 
 `python3 scripts/refresh.py --input path/to/overpass.json` normalizes an already downloaded response for reproducibility. It records the response’s source edition separately from the import/capture time. No API key or registration is required.
 
+## Regional backgrounds
+
+All ten configured areas have a packaged reference layer. It stays under the optional detailed streets if a tile fails. The regional edition is independent of the weekly toilet captures. It includes selected roads, water, green space and place labels, with less detail in the larger Vancouver and Halifax extracts. For a different imported rectangle or a browser without gzip stream support, the finder explains how to enable street tiles or use the list.
+
+The source is [OpenFreeMap](https://openfreemap.org/) using [© OpenMapTiles](https://openmaptiles.org/) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The transformed regional databases in `web/background/` are distributed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each binary is gzip-compressed UTF-8 JSON. Road and terrain files hold shapes made of paths in rounded Web Mercator metres. Each path begins with an absolute x and y pair followed by x and y offsets from the preceding point. Labels contain priority, x, y and text. The renderer uses canvas below the points. The default build needs no network or GIS libraries.
+
+To refresh these maps or support a newly configured region, read the dated directory in the tile URL in [OpenFreeMap TileJSON](https://tiles.openfreemap.org/planet). Use that edition in the command below. The original edition was `20261122_124456_pt`. Old upstream tiles may expire. Use a separate cache directory outside this repository. The manual preparation step requires curl and Python with GDAL's OGR bindings and Mapbox vector tile driver.
+
+```sh
+/usr/bin/python3 scripts/background.py 20261122_124456_pt ../map-cache
+python3 -m unittest discover -s tests -v
+python3 scripts/build.py
+python3 tests/browser_smoke.py
+```
+
+Check the rendered maps at regional and neighbourhood scales. Commit the updated index and corresponding regional files together on main. Remove files for retired regions. This process reads bounded vector extracts from OpenFreeMap. It never archives OpenStreetMap raster tiles.
+
 ## Privacy and licence
 
 Searches, coordinates, selected places and imported JSON are processed in this tab. No location or imported receipt is saved in browser storage. The browser’s geolocation permission is requested only after **Use my location** is pressed. The export contains the published extract, not the user's reference point.
 
-Background street tiles are **off by default**. Enabling them sends normal tile requests to OpenStreetMap, which receives the viewer's IP address and can infer the viewed area. Tiles are only loaded for the current viewport, are not bulk downloaded, use browser caching and retain the origin referrer. Source links contact their named service when opened. CoolCode’s shared visit counter and issue-report link use the normal site infrastructure.
+The local reference map loads from CoolCode by default. Additional external street tiles are optional. Enabling them sends normal tile requests to OpenStreetMap, which receives the viewer's IP address and can infer the viewed area. Tiles are only loaded for the current viewport, are not bulk downloaded, use browser caching and retain the origin referrer. Source links contact their named service when opened. CoolCode’s shared visit counter and issue-report link use the normal site infrastructure.
 
 Database and derived extracts: **© OpenStreetMap contributors, ODbL 1.0**. The retained JSON is distributed under that licence. Preserve attribution and licence when reusing it. Mapper usernames and user IDs are not included. Leaflet 1.9.4 is vendored under its BSD-2-Clause licence in `web/vendor/leaflet/LICENSE`.
 
@@ -92,7 +109,7 @@ Official source documentation:
 
 ## Validation
 
-Unit tests cover missing-vs-no accessibility, access filtering, coordinates/dateline distance, expandable coverage, source-error rejection, count-collapse safeguards, unsafe IDs, formula-safe exports and retention on failed imports. Browser CI exercises the real saved extract at a project subpath, filtering, distance presets, capture export/import, safe empty results and mobile width. Browser checks use the bundled data and do not query Overpass or download street tiles.
+Unit tests cover missing-vs-no accessibility, access filtering, coordinates/dateline distance, expandable coverage, source-error rejection, count-collapse safeguards, unsafe IDs, formula-safe exports and retention on failed imports. Browser CI exercises the real saved extract at a project subpath, filtering, distance presets, capture export/import, safe empty results and mobile width. Browser checks verify that all regional maps draw without outside requests, simulate failed and recovered optional street tiles and test a mismatched import. To update the homepage share image, convert the desktop browser check’s `browser-checks/regional.png` to `web/regional-example.jpg` at JPEG quality 90, retaining the attribution. The image illustrates one Metro Vancouver capture.
 
 <!-- schedule-reliability -->
 ## Schedule reliability
