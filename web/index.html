@@ -16,65 +16,41 @@
 <meta property="og:image:alt" content="Example of Metro Vancouver washroom points over a local OpenFreeMap background. Colours show reported wheelchair access.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="./style.css?v=local1">
+<link rel="stylesheet" href="./style.css?v=park2">
 <script defer src="vendor/leaflet/leaflet.js">
 </script>
-<script type="module" src="app.mjs?v=local1">
+<script type="module" src="app.mjs?v=park2">
 </script>{{VISIT_COUNTER}}<meta name="application-name" content="{{TITLE}}">
 </head>
-<body>
+<body class="finder">
 <a class="skip" href="#explore">Skip to the finder</a>
 <header>
-<a class="brand" href="https://coolcode.ca/">CoolCode<span>EVERYDAY INFRASTRUCTURE</span>
+<a class="brand" href="https://coolcode.ca/">← CoolCode.ca
 </a>
 <nav>
+<a href="#areas">Area guides</a>
+<a href="#files">Files</a>
 <a href="#method">Sources & method</a>
-<a href="{{SOURCE_URL}}">Source code</a>
+<a href="{{SOURCE_URL}}">GitHub</a>
 </nav>
 </header>
 <main>
 <section class="hero">
 <div>
-
-<h1>Restroom<br>
-<em>Reach.</em>
-</h1>
+<h1>Restroom <em>Reach</em></h1>
 <p class="intro">Find a mapped washroom near your stop.</p>
-<p class="hero-note">Choose a city area to see where contributors mapped wheelchair access, changing tables or free entry. Each guide shows its coverage boundary.</p>
-{{AREA_LINKS}}
-<a class="hero-link" href="#explore">Open the interactive map</a>
+<p class="hero-note">Check reported access, fees and changing tables. Hours and conditions can change.</p>
 </div>
-<div class="hero-art" aria-hidden="true">
-<svg viewBox="0 0 400 330">
-<path class="route" d="M32 235Q60 100 170 140T344 65"/>
-<path class="street" d="M40 300L120 60M13 155L366 275M220 320L286 34M70 32L375 123"/>
-<circle cx="47" cy="214" r="16" class="dot"/>
-<circle cx="199" cy="146" r="14" class="dot hollow"/>
-<g transform="translate(280 28)">
-<path class="pin" d="M50 0a50 50 0 0 1 50 50c0 36-50 93-50 93S0 86 0 50A50 50 0 0 1 50 0z"/>
-<circle cx="50" cy="48" r="30" fill="#fff"/>
-<path d="M48 27h4v43h-4zM30 38h12v24H30zM58 38h12v24H58z" fill="#382959"/>
-</g>
-</svg>
-
-</div>
+<div class="park" aria-hidden="true"></div>
 </section>
-<div class="edition">
-<p id="coverage">Loading the retained map…</p>
-<p id="captured">
-</p>
-</div>
 <section id="explore" aria-labelledby="finder-title">
 <div class="section-heading">
-<div>
-
 <h2 id="finder-title">Find a washroom</h2>
-</div>
-<div class="actions">
-<button id="save" disabled>Save receipt JSON</button>
-<button id="export" disabled>Export results CSV</button>
-<label class="file-button" for="import">Import receipt<input id="import" type="file" accept=".json,application/json">
-</label>
+<div class="shortcuts">
+<button id="distance-link" type="button" class="hero-link" aria-controls="distance-picker">Distance</button>
+<a href="#map-start">Map</a>
+<a href="#places">List</a>
+<a href="#record">Details</a>
 </div>
 </div>
 <div class="controls">
@@ -95,18 +71,18 @@
 <div class="field">
 <label for="wheelchair">Wheelchair</label>
 <select id="wheelchair">
-<option value="">All reported states</option>
-<option value="yes">Mapped yes</option>
-<option value="limited">Mapped limited</option>
-<option value="no">Mapped no</option>
+<option value="">Any</option>
+<option value="yes">Yes</option>
+<option value="limited">Limited</option>
+<option value="no">No</option>
 <option value="unknown">Not recorded</option>
 </select>
 </div>
 <div class="field">
 <label for="access">Access</label>
 <select id="access">
-<option value="">All access states</option>
-<option value="public">Public / permissive mapped</option>
+<option value="">Any</option>
+<option value="public">Public / permissive</option>
 <option value="customers">Customers only</option>
 <option value="private">Private</option>
 <option value="no">Prohibited</option>
@@ -116,8 +92,8 @@
 <div class="field">
 <label for="fee">Fee</label>
 <select id="fee">
-<option value="">Any / unknown</option>
-<option value="no">No fee mapped</option>
+<option value="">Any</option>
+<option value="no">No fee</option>
 <option value="yes">Fee required</option>
 <option value="unknown">Not recorded</option>
 </select>
@@ -125,16 +101,20 @@
 <div class="field">
 <label for="changing">Changing table</label>
 <select id="changing">
-<option value="">Any / unknown</option>
-<option value="yes">Mapped yes</option>
-<option value="no">Mapped no</option>
-<option value="limited">Mapped limited</option>
+<option value="">Any</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+<option value="limited">Limited</option>
 <option value="unknown">Not recorded</option>
 </select>
 </div>
-<button id="reset" class="quiet">Clear filters</button>
 </div>
-<details class="nearby">
+<div class="filter-actions">
+<button id="reset" class="quiet">Clear filters</button>
+<a href="#places" id="list-count">View list</a>
+<a href="#map-start">View map ↓</a>
+</div>
+<details class="nearby" id="distance-picker">
 <summary>Sort by distance from a point</summary>
 <form id="point-form">
 <div class="field">
@@ -166,7 +146,7 @@
 <p class="status" id="status" role="status">Opening the saved dataset…</p>
 <div class="workspace">
 <div class="map-panel">
-<div class="map-toolbar">
+<div class="map-toolbar" id="map-start" tabindex="-1">
 <p id="result-count">No data loaded</p>
 <button type="button" class="quiet" id="fit-area">Fit area</button>
 </div>
@@ -175,8 +155,18 @@
 <input id="tiles" type="checkbox" autocomplete="off" aria-describedby="street-privacy">Add detailed streets</label>
 <span id="street-privacy">Optional. OpenStreetMap receives your IP address and the area in view.</span>
 </div>
+<div class="map-surround">
 <div id="map" role="region" aria-label="Map of matching toilet records">
 </div>
+<span id="target" hidden aria-hidden="true"></span>
+</div>
+<div class="pin-tools">
+<button id="aim" type="button" aria-pressed="false" disabled>Pick a point on the map</button>
+<button id="place-point" type="button" hidden>Use map centre</button>
+<button id="remove-point" type="button" class="quiet" hidden>Remove point</button>
+<a href="#places">List view ↓</a>
+</div>
+<p id="point-hint" role="status">Sort by straight-line distance without sharing your location.</p>
 <p class="map-note" id="background-status" role="status">Loading the local map…</p>
 <button type="button" class="quiet" id="retry-map" hidden>Retry detailed streets</button>
 <div class="legend">
@@ -191,8 +181,10 @@
 <span><i class="other"></i>Other / not recorded</span>
 </div>
 <p class="map-note">Points use OSM nodes or a way/relation’s approximate centre. Choose a point for its record or select a place in the list to zoom in.</p>
-<div class="list-heading">
+<div class="list-heading" id="places" tabindex="-1">
 <h3>Mapped places</h3>
+<a href="#explore">Filters ↑</a>
+<a href="#map-start">Map ↑</a>
 <span id="page-label">
 </span>
 </div>
@@ -204,8 +196,11 @@
 <button id="next" disabled>Next</button>
 </div>
 </div>
-<aside class="detail">
-<p class="eyebrow">THE SOURCE, IN PLAIN SIGHT</p>
+<aside class="detail" id="record" tabindex="-1" aria-labelledby="detail-title">
+<div class="back-links">
+<a href="#map-start">Back to map</a>
+<button id="return" class="quiet" type="button">Back to list</button>
+</div>
 <h3 id="detail-title">Select a mapped place</h3>
 <p id="detail-location">
 </p>
@@ -224,6 +219,25 @@
 <p id="changes">The first capture establishes a baseline.</p>
 </div>
 </aside>
+</div>
+</section>
+<section class="support" id="areas">
+<h2>Area guides</h2>
+<p>Check each area’s coverage and open a filtered map.</p>
+{{AREA_LINKS}}
+</section>
+<section class="support" id="files">
+<h2>Map files</h2>
+<div class="edition">
+<p id="coverage">Loading the retained map…</p>
+<p id="captured">
+</p>
+</div>
+<div class="actions">
+<button id="save" disabled>Save receipt JSON</button>
+<button id="export" disabled>Export results CSV</button>
+<label class="file-button" for="import">Import receipt<input id="import" type="file" accept=".json,application/json">
+</label>
 </div>
 </section>
 <section id="method" class="method">

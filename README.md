@@ -124,3 +124,9 @@ The separate schedule guard remains a mitigation, not a scheduling guarantee. Th
 Each configured region is collected separately, sequentially, using a bounded Overpass GET. A timeout, connection error, or HTTP 500/502/503/504 gets one retry after five seconds. HTTP 403/429 is left for a later watchdog attempt. Every region must pass validation before the published index changes; a partial result cannot replace the previous capture. The oldest source database timestamp is retained across regional responses, separately from the capture time.
 
 Changes to the collector or its region configuration trigger collection on push. Ordinary page edits build the retained snapshot. Scheduled and requested refreshes keep their existing behavior.
+
+### Choosing a point on the map
+
+Select **Pick a point on the map**, then pan with the arrow keys or drag the map under the crosshair. **Use map centre** sorts matching records by straight-line distance. The radius in the distance panel still applies. **Remove point** returns to the regular list. This control doesn't request device location. The optional detailed street tiles still share the area in view with OpenStreetMap.
+
+Select a row or map marker to open its reported details. **Back to list** restores focus to the selected place, including its page in the results. Mapped tags don't confirm availability or current accessibility.

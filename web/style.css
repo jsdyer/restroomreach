@@ -13,3 +13,100 @@
 #map .leaflet-tooltip{color:#151d1b;white-space:normal;min-width:9rem;max-width:14rem}
 #map .leaflet-control-scale-line{color:#222;background:rgba(255,255,255,.93)}
 @media(max-width:600px){.map-toolbar{flex-direction:row;align-items:center;flex-wrap:wrap}#map .leaflet-control-attribution{max-width:152px;font-size:10px!important}}
+
+/* Park signage and the interactive finder. Area guides share the original stylesheet. */
+.finder{
+ --ink:#0c3639;--purple:#055752;--line:#bacec6;--paper:#f6f8ef;--muted:#425f60;
+ background:linear-gradient(180deg,#daf0e7,#f6f8ef 34rem);
+}
+.finder :is(h1,h2,h3){font-family:inherit;font-weight:815;line-height:1.1;margin-bottom:.75rem}
+.finder header{padding:14px 0;gap:12px;align-items:center}
+.finder nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;justify-content:flex-end}
+.finder main,.finder header,.finder footer{max-width:1160px}
+.finder .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding:25px 0 22px;gap:1.5rem}
+.finder .hero h1{font-size:clamp(2.15rem,5.2vw,4.5rem);letter-spacing:-.066em}
+.finder h1 em{font-weight:inherit;font-style:normal;color:#06715e}
+.park{width:100%;aspect-ratio:500 / 197;background:url("park.svg") no-repeat center / contain;align-self:center}
+.finder .intro{font-size:clamp(1.06rem,1.55vw,1.28rem);font-weight:650;margin-bottom:.25rem;line-height:1.36}
+.finder .hero-note{margin:0;font-size:.98rem;line-height:1.46}
+.finder #explore{padding:0 0 1.6rem}
+.finder .section-heading,.finder .controls,.filter-actions{background:#103f3e;color:#fff;padding:0 22px}
+.finder .section-heading{padding-top:14px;padding-bottom:12px;border-radius:16px 16px 0 0;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.finder .section-heading h2{font-size:1.45rem;margin:0;color:#fff;letter-spacing:-.04em}
+.shortcuts,.filter-actions,.pin-tools,.back-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.shortcuts :is(a,button),.filter-actions a,.pin-tools a,.back-links a,.finder .list-heading a{display:inline-flex;align-items:center;justify-content:center;font-size:.92rem;min-height:44px;font-weight:680;padding:.4rem .9rem;text-underline-offset:3px}
+.shortcuts a,.filter-actions a{color:#fff}
+.shortcuts .hero-link,.filter-actions a:last-child{background:#ffcf60;color:#103f3e;border-radius:7px;text-decoration:none;border:none}
+.finder .controls{border-radius:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
+.finder .controls .search{grid-column:span 2}
+.finder .controls label{font-weight:650;color:#dcf6ea;font-size:.88rem;line-height:1.3}
+.finder .field{grid-template-columns:minmax(0,1fr);min-width:0}
+.finder .controls :is(input,select){border:none;border-radius:6px;font-size:.99rem;min-height:46px;min-width:0;text-overflow:ellipsis}
+.finder .controls select{padding-left:10px;padding-right:26px;background-position:right .5rem center}
+.filter-actions{border-radius:0 0 16px 16px;justify-content:flex-end;padding-block:14px}
+.filter-actions #reset{margin-right:auto;border-color:#9dbfb5;background:none;color:#fff;font-size:.9rem}
+.finder .nearby{margin:12px 0;padding:11px 16px;border-radius:10px}
+.finder .nearby summary{line-height:1.5;scroll-margin-top:1rem}
+.finder .status{font-weight:630;color:#155a53}
+.finder :is(button,.file-button,.hero-link):hover{background:#08685f;color:white}
+.finder :is(.shortcuts,.filter-actions,.controls) :focus-visible{outline-color:#ffe593}
+.finder .map-options{border:1px solid var(--line);background:#e8f4ea}
+.map-surround{position:relative;isolation:isolate}
+#target{position:absolute;z-index:1100;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;aspect-ratio:1;border:3px solid #103f3e;border-radius:100%;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
+#target::after{position:absolute;content:"";inset:7px;background:#c83a22;border-radius:100%;box-shadow:0 0 0 2px #fff}
+.pin-tools{padding-top:.75rem}
+.pin-tools a{margin-left:auto}
+#point-hint{font-size:.95rem;font-weight:600;margin:.4rem 0}
+#aim[aria-pressed=true]{background:white;color:#103f3e}
+.finder :is([tabindex="-1"],.place,#explore,.support){scroll-margin-top:1rem}
+.finder .place:is([aria-pressed=true],:hover){background:#ddf2e5;box-shadow:inset 4px 0 #06715e}
+.finder .place span{overflow-wrap:anywhere}
+.finder .detail{position:static;border-radius:16px;border-top:6px solid #147060}
+.back-links{justify-content:space-between;margin-bottom:1rem}
+.back-links a{padding-inline:0}
+.finder .detail dd{font-weight:580}
+.finder .list-heading{flex-wrap:wrap;align-items:center}
+.finder .list-heading h3{font-size:1.4rem;margin:0}
+@media(max-width:700px){.finder .list-heading h3{flex-basis:100%}.finder .list-heading a{padding-inline:0}}
+.finder .support{padding:1.4rem 0;border-top:1px solid var(--line)}
+.finder .support h2{font-size:1.7rem}
+.finder .actions{justify-content:flex-start;margin:1rem 0}
+.finder .method em{font-weight:inherit}
+@media(max-width:1000px){
+ .finder .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .finder .hero{grid-template-columns:1.6fr 1fr}
+}
+@media(max-width:760px){
+ .finder header{flex-wrap:wrap;gap:.4rem 1rem}
+ .finder nav{font-size:.82rem;gap:.35rem .9rem;justify-content:flex-start}
+ .finder .brand{font-size:1rem}
+ .finder .hero{display:block;padding:17px 0 14px;position:relative}
+ .finder .hero h1{width:57%;font-size:clamp(2rem,7.8vw,2.9rem);line-height:1.02;margin-bottom:.6rem}
+ .park{position:absolute;right:0;top:26px;width:43%}
+ .finder .hero-note{font-size:.88rem;margin-top:.4rem}
+ .finder .section-heading,.finder .controls,.filter-actions{padding-inline:14px}
+ .finder .section-heading{padding-block:10px;gap:0}
+ .finder .section-heading h2{font-size:1.1rem}
+ .finder .controls{gap:10px}
+ .finder .controls .field:nth-child(-n+2){grid-column:span 2}
+ .shortcuts{justify-content:space-between;gap:1px}
+ .shortcuts :is(a,button),.filter-actions a,.filter-actions #reset{font-size:.85rem;padding:.45rem .68rem}
+ .filter-actions{gap:.2rem}
+ .finder .pin-tools :is(button,a){flex:1 1 auto;margin:0}
+ .finder .back-links{gap:5px}
+}
+@media(max-width:520px){
+ .finder .section-heading h2{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .shortcuts{width:100%}
+ .finder .controls :is(input,select){font-size:16px}
+ .finder .controls .field{align-content:end}
+ .finder .controls label{font-size:.84rem}
+}
+@media(max-width:380px){
+ .finder .controls,.finder .section-heading,.filter-actions{padding-inline:10px}
+ .finder .controls{gap:10px 7px}
+ .finder .filter-actions>:is(a,#reset){font-size:.79rem;padding:.36rem .4rem}
+ .finder nav{gap:4px 10px;font-size:.76rem}
+ .finder .controls label{font-size:.79rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

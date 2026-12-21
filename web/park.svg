@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 197" fill="none">
+  <defs>
+    <pattern id="bricks" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H22M0 5H22M6 0V5M17 5V10" stroke="#be6946" stroke-width=".9"/></pattern>
+    <g id="tree" stroke="#103e3b" stroke-linecap="round" stroke-width="3">
+      <path d="M-28-52C-28-76-18-122 0-122S28-76 28-52C28-25-28-24-28-52Z" fill="#4ebd91"/>
+      <path d="M0-120C26-54 10-41-14-37C13-25 31-41 26-66Q18-117 0-120" fill="#21816c" stroke="none"/>
+      <path d="M0 0V-90M0-61L-11-76M0-51L14-68"/>
+    </g>
+    <g id="shrub"><path d="M0 0a14 14 0 0 1 18-14 19 19 0 0 1 37 0A15 15 0 0 1 73 0" fill="#a9d44a" stroke="#104442" stroke-width="2.5"/></g>
+  </defs>
+  <circle cx="317" cy="94" r="88" fill="#ffcc60"/>
+  <path fill="#aedbd0" d="M32 161V109H73V73H94V85H106V60H112V48H116V60H139V96H155V74H186V130H355V74H381V47H421V108H446V95H460V161"/>
+  <path d="M30 169H463L414 187H105Z" fill="#addacc"/>
+  <path d="M371 28q10-3 16 6 1-11 11-13m22 12q6 0 9 6 2-6 10-6M128 22q10 2 13 9 3-8 12-9" stroke="#114942" stroke-width="2.7" stroke-linecap="round"/>
+  <use href="#tree" transform="translate(89 160) scale(.74)"/>
+  <use href="#tree" transform="translate(405 163) scale(1.12)"/>
+  <use href="#tree" transform="translate(449 168) scale(.75)"/>
+  <g stroke="#103e3b" stroke-width="3" stroke-linejoin="round">
+    <path d="M177 73H328V164H177Z" fill="#f69865"/>
+    <path d="M177 73H328V164H177Z" fill="url(#bricks)" stroke="none"/>
+    <path d="M328 73L377 65V164H328Z" fill="#cb6343"/>
+    <path d="M171 74H332L388 66V56L332 62H171Z" fill="#0e645c"/>
+    <path d="M171 62L229 56H388L332 62Z" fill="#fff9e6"/>
+    <path d="M178 75H327V82H178Z" fill="#8a412a" stroke="none"/>
+    <path d="M219 164V93H262V164Z" fill="#fff9dd"/>
+    <path d="M226 164V100H262V164Z" fill="#13635d"/>
+    <path d="M274 94H314V115H274Z" fill="#f6f6dc"/>
+    <path d="M294 94V115M251 131V138M170 164H332V169H170Z" stroke-linecap="round"/>
+    <path d="M26 169H478M14 169H18M484 169H490" stroke-linecap="round"/>
+    <path d="M312 152V132H379V152ZM307 152H384V158H307ZM316 158V168M375 158V168M312 142H379" fill="#f6ba4c"/>
+  </g>
+  <use href="#shrub" x="44" y="168"/><use href="#shrub" x="112" y="168"/><use href="#shrub" x="395" y="168"/>
+  <path d="M207 171H269L261 176H196ZM186 180H254L244 186H173ZM162 190H237L225 197H147Z" fill="#fffefa"/>
+  <path d="M129 73H137V168H129Z" stroke="#103e3b" stroke-width="3" fill="#fffbeb"/>
+  <rect x="70" y="43" width="129" height="61" rx="9" fill="#0b4847" stroke="#103e3b" stroke-width="3"/>
+  <rect x="75" y="48" width="119" height="51" rx="6" stroke="#fffae9" stroke-width="2"/>
+  <path d="M85 61L91 86L99 68L106 86L113 61M140 66C135 57 119 59 119 74S134 90 140 82M154 74H181M170 63L181 74L170 85" stroke="#fffae9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
